@@ -49,16 +49,29 @@
   gtag('config', 'AW-18383366037');
 
   function gtag_report_conversion(url) {
-    var callback = function () {
-      if (typeof(url) != 'undefined') {
-        window.location = url;
+    var fired = false;
+    var goToUrl = function () {
+      if (fired) return;
+      fired = true;
+      if (typeof(url) === 'string' && url.length > 0) {
+        window.open(url, '_blank', 'noopener,noreferrer');
       }
     };
+    var fallbackTimer = setTimeout(goToUrl, 700);
     gtag('event', 'conversion', {
-        'send_to': 'AW-18383366037/UTjsCP3j0t8cEJXP771E',
-        'event_callback': callback
+      'send_to': 'AW-18383366037/UTjsCP3j0t8cEJXP771E',
+      'event_callback': function () {
+        clearTimeout(fallbackTimer);
+        goToUrl();
+      }
     });
     return false;
+  }
+
+  function trackWhatsAppConversionOnly() {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18383366037/UTjsCP3j0t8cEJXP771E'
+    });
   }
 </script>
 
@@ -595,7 +608,7 @@ fbq('track', 'PageView');
         <li><a href="#fleet" onclick="navigateToSection('fleet'); return false;">Luxury Fleet</a></li>
         <li><a href="#Water-Adventures" onclick="navigateToSection('Water-Adventures'); return false;">Water Adventures</a></li>
         <li><a href="#faq" onclick="navigateToSection('faq'); return false;">FAQ</a></li>
-        <li><a href="https://wa.me/971561402248" target="_blank" rel="noopener" class="cta">Contact</a></li>
+        <li><a href="https://wa.me/971561402248" onclick="return gtag_report_conversion(this.href);" class="cta">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -645,7 +658,7 @@ fbq('track', 'PageView');
         <p class="lead">Book premium experiences across Dubai and the UAE. Choose VIP Desert Safaris with BBQ dinner & Quad Biking, full-day Dubai City Tours, or luxury chauffeur transfers in Lexus, Mercedes C-Class, and BMW 7 Series vehicles.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#fleet" onclick="navigateToSection('fleet'); return false;">Book Your Ride Now</a>
-          <a class="btn whatsapp-btn" href="https://wa.me/971561402248" target="_blank" rel="noopener">WhatsApp Quick Inquiry</a>
+          <a class="btn whatsapp-btn" href="https://wa.me/971561402248" onclick="return gtag_report_conversion(this.href);">WhatsApp Quick Inquiry</a>
         </div>
         <div style="margin-top: 20px; color: #cbd5e1; font-size: 15px;"><strong>Call / WhatsApp:</strong> <a href="tel:+971561402248" style="color: var(--accent); font-weight: 800; text-decoration: none;">+971 561402248</a></div>
       </div>
@@ -683,7 +696,7 @@ fbq('track', 'PageView');
           
           <div style="display: flex; gap: 8px; margin-top: 12px;">
             <button class="btn btn-primary" type="submit" style="flex: 1; justify-content: center;">Book Now</button>
-            <a class="btn whatsapp-btn" href="https://wa.me/971561402248" target="_blank" rel="noopener" style="padding: 14px 16px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">WhatsApp</a>
+            <a class="btn whatsapp-btn" href="https://wa.me/971561402248" onclick="return gtag_report_conversion(this.href);" style="padding: 14px 16px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">WhatsApp</a>
           </div>
         </form>
       </aside>
@@ -1234,26 +1247,26 @@ fbq('track', 'PageView');
     <div class="footer-col">
       <div class="footer-heading">Quick Links</div>
       <ul>
-        <li><a href="#" onclick="showMainView(); history.pushState(null, null, ' '); return false;">&gt; Home</a></li>
-        <li><a href="#Dubai-&-Abu-Dhabi-Guided-City-Tours" onclick="navigateToSection('Dubai-&-Abu-Dhabi-Guided-City-Tours'); return false;">&gt; City Tours</a></li>
-        <li><a href="#Dubai-Desert-Safari-Deals" onclick="navigateToSection('Dubai-Desert-Safari-Deals'); return false;">&gt; Desert Safari</a></li>
-        <li><a href="#Dubai-&-Abu-Dhabi-Guided-City-Tours" onclick="navigateToSection('Dubai-&-Abu-Dhabi-Guided-City-Tours'); scrollToCard('abu-dhabi-tour'); return false;">&gt; Private Abu Dhabi Tour</a></li>
-        <li><a href="#fleet" onclick="navigateToSection('fleet'); return false;">&gt; Cars & Fleet</a></li>
-        <li><a href="#Water-Adventures" onclick="navigateToSection('Water-Adventures'); return false;">&gt; Water Adventures</a></li>
-        <li><a href="#faq" onclick="navigateToSection('faq'); return false;">&gt; FAQ</a></li>
-        <li><a href="https://wa.me/971561402248" target="_blank" rel="noopener">&gt; Contact Us</a></li>
+        <li><a href="#" onclick="showMainView(); history.pushState(null, null, ' '); return false;">> Home</a></li>
+        <li><a href="#Dubai-&-Abu-Dhabi-Guided-City-Tours" onclick="navigateToSection('Dubai-&-Abu-Dhabi-Guided-City-Tours'); return false;">> City Tours</a></li>
+        <li><a href="#Dubai-Desert-Safari-Deals" onclick="navigateToSection('Dubai-Desert-Safari-Deals'); return false;">> Desert Safari</a></li>
+        <li><a href="#Dubai-&-Abu-Dhabi-Guided-City-Tours" onclick="navigateToSection('Dubai-&-Abu-Dhabi-Guided-City-Tours'); scrollToCard('abu-dhabi-tour'); return false;">> Private Abu Dhabi Tour</a></li>
+        <li><a href="#fleet" onclick="navigateToSection('fleet'); return false;">> Cars & Fleet</a></li>
+        <li><a href="#Water-Adventures" onclick="navigateToSection('Water-Adventures'); return false;">> Water Adventures</a></li>
+        <li><a href="#faq" onclick="navigateToSection('faq'); return false;">> FAQ</a></li>
+        <li><a href="https://wa.me/971561402248" onclick="return gtag_report_conversion(this.href);">> Contact Us</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
       <div class="footer-heading">Our Services</div>
       <ul>
-        <li><a href="#Dubai-&-Abu-Dhabi-Guided-City-Tours" onclick="navigateToSection('Dubai-&-Abu-Dhabi-Guided-City-Tours'); scrollToCard('full-day-dubai-tour'); return false;">&gt; Dubai Half & Full Day Tours</a></li>
-        <li><a href="#Dubai-Desert-Safari-Deals" onclick="navigateToSection('Dubai-Desert-Safari-Deals'); return false;">&gt; Quad Biking & BBQ Safaris</a></li>
-        <li><a href="#fleet" onclick="navigateToSection('fleet'); scrollToCard('airport-transfer'); return false;">&gt; Airport Chauffeur Transfers</a></li>
-        <li><a href="#fleet" onclick="navigateToSection('fleet'); return false;">&gt; Executive BMW & Mercedes Rides</a></li>
-        <li><a href="#fleet" onclick="navigateToSection('fleet'); scrollToCard('yutong-bus'); return false;">&gt; Group Vans & Bus Rentals</a></li>
-        <li><a href="#Water-Adventures" onclick="navigateToSection('Water-Adventures'); return false;">&gt; Luxury Yachts & Jet Ski</a></li>
+        <li><a href="#Dubai-&-Abu-Dhabi-Guided-City-Tours" onclick="navigateToSection('Dubai-&-Abu-Dhabi-Guided-City-Tours'); scrollToCard('full-day-dubai-tour'); return false;">> Dubai Half & Full Day Tours</a></li>
+        <li><a href="#Dubai-Desert-Safari-Deals" onclick="navigateToSection('Dubai-Desert-Safari-Deals'); return false;">> Quad Biking & BBQ Safaris</a></li>
+        <li><a href="#fleet" onclick="navigateToSection('fleet'); scrollToCard('airport-transfer'); return false;">> Airport Chauffeur Transfers</a></li>
+        <li><a href="#fleet" onclick="navigateToSection('fleet'); return false;">> Executive BMW & Mercedes Rides</a></li>
+        <li><a href="#fleet" onclick="navigateToSection('fleet'); scrollToCard('yutong-bus'); return false;">> Group Vans & Bus Rentals</a></li>
+        <li><a href="#Water-Adventures" onclick="navigateToSection('Water-Adventures'); return false;">> Luxury Yachts & Jet Ski</a></li>
       </ul>
     </div>
 
@@ -1269,7 +1282,7 @@ fbq('track', 'PageView');
   </div>
 
   <div class="footer-bottom">
-    <div>&copy; 2026 MY Tourism. All Rights Reserved.</div>
+    <div>© 2026 MY Tourism. All Rights Reserved.</div>
     <div class="footer-bottom-links">
       <a href="#">Privacy Policy</a>
       <a href="#">Terms & Conditions</a>
@@ -1277,7 +1290,7 @@ fbq('track', 'PageView');
   </div>
 </footer>
 
-<a href="https://wa.me/971561402248" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<a href="https://wa.me/971561402248" class="whatsapp-float" onclick="return gtag_report_conversion(this.href);" aria-label="Chat on WhatsApp">
   <svg class="whatsapp-icon" viewBox="0 0 24 24" width="36" height="36" fill="#ffffff">
     <path d="M17.472 14.382c-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.801 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.49 0 0.16 5.33 0.157 11.892c0 2.096.547 4.142 1.588 5.945L0.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.558 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
@@ -1318,7 +1331,8 @@ fbq('track', 'PageView');
   function openWhats(vehicleName) {
     const phone = "971561402248";
     const text = encodeURIComponent(`Hello, I would like a WhatsApp Quick Inquiry for: ${vehicleName}`);
-    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    const waUrl = `https://wa.me/${phone}?text=${text}`;
+    gtag_report_conversion(waUrl);
   }
 
   function handleQuick(event) {
@@ -1334,7 +1348,8 @@ Service/Vehicle: ${what}
 Pickup Location: ${loc}
 Date & Time: ${when}
 Client WhatsApp: ${fullUserWa}`);
-    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    const waUrl = `https://wa.me/${phone}?text=${message}`;
+    gtag_report_conversion(waUrl);
   }
 
   function scrollToCard(cardId) {
